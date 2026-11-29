@@ -1,0 +1,27 @@
+{
+    "id": "g-midi-player",
+    "name": "G.MIDI Player",
+    "abbrev": "GM",
+    "version": "0.2.9",
+    "min_host_version": "1.1.0",
+    "author": "Gennaro Palma",
+    "description": "A fully featured, 16 part MIDI file playback tool.",
+    "component_type": "tool",
+    "dsp": "dsp.so",
+    "tool_config": {
+        "interactive": true,
+        "skip_file_browser": true,
+        "overtake": true
+    },
+    "capabilities": {
+        "midi_out": true,
+        "suspend_keeps_js": true,
+        "suspend_self_managed": true
+    },
+    "assets": {
+        "path": "MIDI",
+        "label": "MIDI files",
+        "extensions": [".mid", ".midi", ".kar", ".rmi"],
+        "description": "Copy Standard MIDI Files here"
+    }
+}

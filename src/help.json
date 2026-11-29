@@ -1,0 +1,192 @@
+{
+  "title": "G.MIDI Player",
+  "children": [
+    {
+      "title": "Overview",
+      "lines": [
+        "Plays Standard MIDI",
+        "Files, type 0 and 1.",
+        "Copy .mid files to",
+        "tools/midi-file-",
+        "player/MIDI.",
+        "",
+        "Channels go to Move",
+        "tracks and Schwung",
+        "slots by their MIDI",
+        "receive channel, or",
+        "to USB-A (Menu).",
+        "USB-A is the default."
+      ]
+    },
+    {
+      "title": "Pads",
+      "lines": [
+        "16 buttons select parts",
+        "1-16; jog selects views.",
+        "",
+        "Top: parts 1-8",
+        "Row 3: parts 9-16",
+        "Long press: reset",
+        "Rows 2/4: all/mute/",
+        "solo; Shift: all on",
+        "Notes only: lit at rest",
+        "Press again: deselect",
+        "GM-family colours",
+        "Part 10: deep blue",
+        "Selected: darker",
+        "Edited: inverse flash",
+        "No selection: knobs",
+        "1-6 require a part"
+      ]
+    },
+    {
+      "title": "Knobs",
+      "lines": [
+        "1 Instrument",
+        "2 Volume",
+        "3 Pan",
+        "4 Reverb",
+        "5 Chorus",
+        "6 Key shift",
+        "7 Speed / BPM",
+        "Touch: show value",
+        "Tap again: reset",
+        "Hold 3 sec: toggle",
+        "Turn while touching:",
+        "no mode switch",
+        "8 Context: picker jump,",
+        "Notes octave, lists;",
+        "two detents per step"
+      ]
+    },
+    {
+      "title": "Buttons",
+      "lines": [
+        "Jog click: file picker",
+        "Jog: change screens",
+        "+: previous song",
+        "-: next song",
+        "Dark at folder ends",
+        "Play: play/pause",
+        "Shift+Play: stop",
+        "Left/Right: seek 4",
+        "  beats (Shift: 16)",
+        "Loop: once/next/shuffle",
+        "  repeat/repeat one",
+        "Menu: Move / USB-A",
+        "Jog to Settings",
+        "Click jog to focus",
+        "Knob 8: select setting;",
+        "jog changes its value",
+        "Back: return one screen",
+        "Capture: Display view",
+        "Copy: mark A, then B",
+        "Hold Copy: clear A-B",
+        "Delete: all notes off",
+        "Back: hide (keeps",
+        "  playing)",
+        "Shift+Back: exit"
+      ]
+    },
+    {
+      "title": "Display",
+      "lines": [
+        "Solid box: has notes",
+        "Outline: muted",
+        "Crossed: no notes",
+        "Capture switches to",
+        "two rows: 1-8 / 9-16"
+      ]
+    },
+    {
+      "title": "A-B loop",
+      "lines": [
+        "Tap Copy at start A,",
+        "then at a later end B.",
+        "A.. / Copy flash",
+        "while waiting for B.",
+        "A..B / Copy stay lit",
+        "when section repeats.",
+        "Bar grows from A to B.",
+        "Current time below.",
+        "Hold Copy to clear.",
+        "Loading clears A-B.",
+        "Works while hidden."
+      ]
+    },
+    {
+      "title": "Settings",
+      "lines": [
+        "Last jog screen.",
+        "Jog click: focus.",
+        "Unfocused: jog navigates.",
+        "Knob 8 selects item;",
+        "jog changes its value.",
+        "Previous/next shown.",
+        "Centered name/value.",
+        "No setting toasts.",
+        "Back: previous screen.",
+        "Default output:",
+        "USB (default) / Move",
+        "Startup only; Menu",
+        "changes session output.",
+        "Toast: 1-5 sec",
+        "Centered toasts;",
+        "speed uses 3 lines.",
+        "Knobs show",
+        "part settings here.",
+        "File picker:",
+        "Standard / Detailed",
+        "Detailed wraps and",
+        "centres selected file.",
+        "Bars or Dial params",
+        "Song gap: 0-2 sec",
+        "Default speed mode:",
+        "Percentage / BPM",
+        "Default playback",
+        "Settings saved across",
+        "exits and reboots."
+      ]
+    },
+    {
+      "title": "Notes",
+      "lines": [
+        "After Display screen.",
+        "Top: Notes / octave",
+        "Below: part, instrument",
+        "Step buttons: part",
+        "Pads: chromatic grid",
+        "Rows ascend fourths.",
+        "C: family colour",
+        "Playing: solid white",
+        "Knob 8: octave;",
+        "two detents per step",
+        "+/-: previous/next song",
+        "Hold pad: play note",
+        "Release: stop note",
+        "Note shows octave;",
+        "chord lists all notes",
+        "song progress below",
+        "Same A-B bar as Home",
+        "Silence: em dash",
+        "Properties after Notes"
+      ]
+    },
+    {
+      "title": "Properties",
+      "lines": [
+        "Knob 8 scrolls",
+        "continuous line list.",
+        "Knob scrolls each line.",
+        "Right: scroll progress.",
+        "Original file info:",
+        "type, GM/GM2/GS/XG,",
+        "notes, BPM, timing,",
+        "key/time signatures,",
+        "tracks and metadata.",
+        "No reset: unknown.",
+        "256-record limit."
+      ]
+    }
+  ]
+}
