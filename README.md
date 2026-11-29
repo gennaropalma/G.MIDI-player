@@ -1,253 +1,146 @@
 # G.MIDI Player
 
-A [Schwung](https://github.com/charlesvestal/schwung) **tool** for Ableton Move that plays Standard MIDI Files (SMF, type 0 and 1 supported), like a traditional desktop player. It lets you change instruments on the fly and common GM parameters volume, pan, reverb, chorus and key can be changed
-while the song plays. It is primarily intended for playback on classic external ROMpler hardware, like a Roland SC-55, although it supports routing MIDI data to instruments on the Move
+A [Schwung](https://github.com/charlesvestal/schwung) **tool** for Ableton Move that plays standard MIDI Files, inspired by desktop MIDI file players of old. Play all 16 parts on real General MIDI (GM, hence the name) compliant hardware with this full featured tool. Switch instruments on the fly, change the speed, loop between two places, mute parts, change effects like chorus - everything your old desktop or hardware player used to do and maybe more, but on up to date modern hardware. If you enjoy listening to MIDI files on real hardware, or rely on MIDI files for practice, this is for you.
 
-This is a _Tool_ for Schwung, not a chain module. It plays all parts, so it differs greatly from [schwung-midi-player](https://github.com/charlesvestal/schwung-midi-player).
+This is a _Tool_ for [Schwung](https://github.com/charlesvestal/schwung), not a chain module. It plays back all 16 parts of the file to their assigned MIDI channels, so it differs greatly from [schwung-midi-player](https://github.com/charlesvestal/schwung-midi-player) which focuses on playing a single part as part of a chain module.
+
+G.MIDI Player is for you if:
+* You enjoy casually listening to MIDI files being played back.
+* Need a MIDI file player for your real hardware that is fully featured and easy to use.
+* Need a MIDI file player that is more capable than those that may be built into your aging hardware.
+* Need to playback MIDI files to aid with your practice, or understanding the composition and progression of a song.
+* Need easy and quick access to features like muting parts, looping or making adjustments on the fly.
+
+G.MIDI Player isn't for you if:
+* You need to edit MIDI files. It's purely playback only, and will never receive features to edit or compose MIDI files.
+* Although playback is fast, accurate and dependable, it is not recommended for mission critical tasks, so use it at your own risk. Some examples are:
+	* Requiring extremely accurate playback timing for your studio production needs. G.MIDI Player has not been tested for drift and latency, and was never intended for such an application. Such characteristics are unknown and unmeasured between various USB MIDI adaptors cables. In fact, since the intention is casual playback, the use of cheap USB MIDI cables is mildly encouraged. See _Connecting real hardware and internal Move instruments_.
+	* Live performance where an unknown bug could cause an interruption or embarrassment.
+
+## Quick start
+1. Install G.MIDI Player.
+2. Add your MIDI files to _~tools/g-midi-player/MIDI_. Find it quickly by going to the G.MIDI Player module page (usually http://move.local:7700/modules/g-midi-player), and click **Manage MIDI Files**.
+3. Open by going to the tools menu (Shift + step 13) and select **G.MIDI Player**.
+4. Connect your external class compliant MIDI hardware directly with a USB port, or through a class compliant USB MIDI cable. See _Connecting Hardware_.
+5. Press the clickwheel to open the file navigator, select your file with the jog wheel and then click to play.
 
 ## Features
+- Playback standard MIDI Files (`.mid`)  **type 0 and type 1** tested and fully working, `.midi`, `.kar`, and RIFF `.rmi` also supported but not yet tested.
+- Playback on real hardware through the USB-A port or internally on the Move.
+- Flexible playback options: Play once, Play next (from your MIDI folder), Shuffle, Repeat All and Repeat Once.
+- A-B section looping.
+- Part: Full part instrument control using the the pad and step buttons in conjunction with parameter knobs. Instruments are colour coded based on GM family.
+- Part: quickly mute, solo or unmute all parts with pad rows 2 and 4.
+- Parameters: change common parameters for each part; volume, pan, reverb, chorus and key.
+- Adjust playback speed with a dedicated knob, percentage and BPM adjustment options.
+- Display: two types of activity bar graphs.
+- Notes: select a part with the corresponding step button to see the note or chord being played on the screen, and playback on the pad. Play back notes freely using the pad. Change the octave with knob 8.
+- View properties of the file being played back.
+- Settings screen to configure G.MIDI Player to suit you. Set the defaults for output, repeat options and more.
 
-- Standard MIDI Files **type 0 and type 1** (`.mid`, `.midi`, `.kar`, and RIFF `.rmi`).
-  Type 2 files are rejected with a message.
-- Full tempo map (tempo changes in any track), PPQ and SMPTE time division.
-- Per channel: **mute / solo / all**, **instrument** (GM names; drum kits on
-  channel 10), **volume**, **pan**, **reverb**, **chorus**, **key shift** (±24
-  semitones, never applied to drums). Changed values override the file's own
-  program/controller messages until the channel is reset.
-- Channel activity lights, play/pause/stop, seek (with controller and program
-  chase so instruments are right after a jump), loop, speed 25–200 %.
-- Output to USB-A by default, or to Move (tracks and Schwung slots by MIDI channel).
-- A–B section looping, with Copy setting the boundaries and a long hold clearing them.
-- GM-family pad colours, live note/chord display, and immutable song properties.
-- Bars or dial parameters, song gaps, and percentage/BPM speed controls.
+## Connecting hardware
+G.MIDI Player was primarily planned for playing back on real hardware, particularly old General MIDI (GM) compliant hardware such as the likes of the Roland SC-55 and the Yamaha MU-50 etc. With output set to **USB**, playback of MIDI files can be routed to real hardware. Any class compliant USB device should work. Cheap USB MIDI cables, like those found AliExpress and eBay but often advised against for studio use, _provide more than acceptable performance for file playback._ Save your high end, brand name MIDI cables and adaptors for more important tasks.
 
-G.MIDI Player is the new name from **0.2.8** (previously Passport Player). From
-**0.2.8**, the permanent
-installation slug is `g-midi-player`; this intentionally breaks compatibility
-with previous module IDs and storage paths. `release.json` tracks the build
-version and its download URL becomes available when that version is tagged and
-released.
-See [GLOSSARY.md](GLOSSARY.md) for Display, picker, and playback terminology.
+Note that some early generation of hardware featuring USB is not class compliant. For example, Roland models from the same era vary, where testing showed the MT-90U works; one SD-20 was fully powered and played with the USB cable alone. In contrast, a different SD-20 required external power and a USB to MIDI cable to work. Your mileage may vary.
+
+MIDI output can also be routed to the **Move** (press the Menu button to switch). The events will playback on the Move instruments as per their MIDI channel assignments, but note that the Move doesn't follow GM conventions so playback will be on incorrect sounding instruments and channels. The Schwung modules **Mini-JV** (when set to _Performance_) and **SF-2 Player** follows the GM standard better, but are not fully supported. Playback is better but currently are not responding to all 16 parts simultaneously like external hardware does. 
 
 ## Controls
+#### Knobs
 
-The 16 step buttons select MIDI parts 1–16 directly. The pads are 8 columns ×
-4 rows; columns 1–8 represent parts 1–8 on the top half and parts 9–16 on the
-bottom half.
+Knobs 1 - 7 are dedicated to certain functions, while the function of knob 8 varies between screens. Most knobs reset to original values with a double tap.
 
-| Pad row | Function |
-|----------|----------|
-| 1 (top) | Select parts 1–8; press again to deselect. Family colour indicates the instrument; selected parts use a darker shade. Long press resets to file values. |
-| 2 | Cycle parts 1–8 through **all → mute → solo** (white/red/yellow). Shift + press: every part back to all. |
-| 3 | Select parts 9–16; same selection toggle and long-press reset as row 1. Part 10 retains distinct deep blue. |
-| 4 (bottom) | Cycle parts 9–16 through **all → mute → solo** (white/red/yellow). Shift + press: every part back to all. |
+| Knob | Function                                                                                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1    | Part Instrument                                                                                                                                              |
+| 2    | Part Volume<br>Double tap: reset                                                                                                                             |
+| 3    | Part Pan<br>Double tap: reset                                                                                                                                |
+| 4    | Part Reverb<br>Double tap: reset                                                                                                                             |
+| 5    | Part Chorus<br>Double tap: reset                                                                                                                             |
+| 6    | Part Key shift<br>Double tap: reset                                                                                                                          |
+| 7    | Adjust speed<br>Hold: switch between Percentage or BPM<br>Double tap: reset to original speed                                                                |
+| 8    | File picker: skip to next letter<br>Notes screen: change octave<br>Properties screen: scroll entry<br>Settings (press scroll first to enter): select setting |
 
-Only parts containing note-on events are lit, including their all/mute/solo pads
-(white/red/yellow, with grey for parts silenced by another part's solo).
-Controller-only and note-free parts stay dark, even if selected or edited.
-Default mode pads use a dimmer white (#1A1A1A). Unmodified parts use the
-resting family shade, switching to the full shade while notes play. Modified
-parts invert this behaviour. Selection overrides the activity shade.
-Only Percussive uses a blue family; white, solid yellow and solid red remain
-reserved for on/solo/mute. The stock indexed palette supplies approximate
-shades, not calibrated 80% brightness; no experimental shared-palette writes
-are sent. Calibrated brightness is deferred in
-[the playback-safe brightness follow-up](https://github.com/tonyferrelli/schwung-midi-file-player/issues/24).
+#### Pads
 
-The 16 step buttons also select parts 1–16. Their LEDs show the same selection,
-edit, and activity states. Turn the jog wheel to cycle the Home, Instrument,
-Parameters, Display, Notes, Properties, and Settings screens without wrapping
-at the ends. A thin header line on each screen has seven sections, with a bold
-segment showing the current screen. Jog-click opens the file picker. Pressing the selected part's pad or
-step button deselects it. Without a
-selection, per-part knobs do not edit anything and the Instrument/Parameters
-screens prompt for a part; the speed knob still works. A long press selects and
-resets that part even if it was already selected.
+| Pad row    | Function                                                                                                                                                                   |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 (top)    | **Press:** select parts 1–8; press again to deselect. Family colour indicates the instrument; selected parts use a darker shade.<br>**Long press:** reset to file values.  |
+| 2          | **Press:** Cycle parts 1–8 through **all → mute → solo** (white/red/yellow).<br>**Shift + press:** every part back to all.                                                 |
+| 3          | **Press:** select parts 9-16; press again to deselect. Family colour indicates the instrument; selected parts use a darker shade.<br>**Long press:** reset to file values. |
+| 4 (bottom) | Press:** Cycle parts 9-16 through **all → mute → solo** (white/red/yellow).<br>**Shift + press:** every part back to all.                                                  |
+#### Other controls
 
-The Home screen places elapsed time at the left and total time at the right.
-The Display screen uses a solid box for a populated part, an outline for a
-muted populated part, and a crossed box for a note-free part. After returning
-from minimisation, LEDs are repainted in small batches rather than one burst.
-Capture jumps directly to Display. Press it again on that screen to alternate
-between the original 16-column graph and a two-row graph numbered 1–8 / 9–16.
-Capture stays lit while Display is visible.
+| Button                             | Function                                                                                                                                                                                                                                        |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jog click (except Settings screen) | Open the file browser, select highlighted file.                                                                                                                                                                                                 |
+| Jog click (Settings)               | Enter Settings screen.                                                                                                                                                                                                                          |
+| Jog turn                           | Scroll the file browser, cycle screens, adjust values in Settings (when selected).                                                                                                                                                              |
+| Play                               | Play / pause.<br>Shift + Play: stop and rewind.                                                                                                                                                                                                 |
+| Left / Right                       | Seek 4 beats.<br>Shift + Left/ Right: seek 16 beats.                                                                                                                                                                                            |
+| + / −                              | Play previous / next MIDI file in currently selected folder.                                                                                                                                                                                    |
+| Loop                               | Cycle switch between play once, next, shuffle, repeat all, repeat one.                                                                                                                                                                          |
+| Menu                               | Output: Select output between Move and USB-A                                                                                                                                                                                                    |
+| Settings                           | Jog to the last screen and click to focus; knob 8 selects an item, jog adjusts its value; Back returns to Properties                                                                                                                            |
+| Capture                            | Jump to Display.<br>While focused: switch Display graph types.                                                                                                                                                                                  |
+| Copy                               | Press: Set A, then B, at the current playhead<br>Hold: clear and revert to normal playback.                                                                                                                                                     |
+| Delete                             | MIDI all notes off (panic).                                                                                                                                                                                                                     |
+| Back                               | File picker, in a subfolder: return to the top of the directory.<br>File picker, home directory: Close the browser<br>Settings screen: exit back to menu selection.<br>Other screens: exit the tool and return to the Move, playback continues. |
+| Shift + Back                       | Exit the tool                                                                                                                                                                                                                                   |
+### Functions
 
-| Knob | Function                                   |
-|------|--------------------------------------------|
-| 1    | Instrument (program; drum kits on ch 10)   |
-| 2    | Volume (CC 7)                              |
-| 3    | Pan (CC 10)                                |
-| 4    | Reverb (CC 91)                             |
-| 5    | Chorus (CC 93)                             |
-| 6    | Key shift                                  |
-| 7    | Speed percentage/BPM; touch shows value, touch again to reset, hold 3 seconds switches mode |
-| 8    | Context: picker initial letter, Notes octave, Properties/Settings selection (one step per two detents) |
+#### Home screen
+The home screen provides an overview of the currently selected file:
+* Song title.
+* Icons to indicate current playback status, playback method, whether A..B looping is in use and current output.
+* Time elapsed and time total.
+* Progress bar.
 
-| Button            | Function                                     |
-|-------------------|----------------------------------------------|
-| Jog click         | Open the file browser / load the highlighted file |
-| Jog turn          | Cycle screens (or scroll the file browser)   |
-| Play              | Play / pause (Shift + Play: stop and rewind)  |
-| Left / Right      | Seek 4 beats (Shift: 16 beats)               |
-| + / −              | Play previous / next MIDI file in this folder |
-| Loop              | Cycle play once, next, shuffle, repeat all, repeat one |
-| Menu              | Output: Move ↔ USB-A                          |
-| Settings          | Jog to the last screen and click to focus; knob 8 selects an item, jog adjusts its value; Back returns to Properties |
-| Capture           | Jump to Display / switch Display graph       |
-| Copy              | Set A, then B, at the current playhead; hold to clear |
-| Delete            | All notes off                                |
-| Back              | Close the browser, otherwise hide the tool (playback continues) |
-| Shift + Back      | Exit the tool                                |
+#### Instrument Part screen
+On the this screen, you can quickly view and set the instrument for each part. Press the corresponding step button or pad to select a part and change the instrument with knob 1. Instrument parameters can still be adjusted with knobs 2 - 6. To jump to the next GM instrument family, use knob 8.
 
-The Home screen uses play/pause and playback-mode symbols above the elapsed
-and total times. Output is shown as a rounded `Move` or `USB` badge. Automatic
-playlist modes use MIDI files in the current file's folder; play once stops at
-the end, next and shuffle stop when the list is exhausted, repeat all wraps,
-and repeat one loops the current file.
-The previous/next buttons are unlit at the first/last file in the folder.
-Knob changes for a part appear in a centred, up-to-two-line toast whenever the
-corresponding Instrument or Parameters screen is not already showing them.
-File loads show a `Loading` toast with up to three filename lines outside Home;
-Home suppresses the loading toast.
+### Parameters screen
+This screen gives you an overview for the various parameters set for the selected part, which is controlled with knobs 2 - 6. Changes you make, as well changes made by the file, is updates live. By default, a bar interface is shown, a dial interface is also available through the settings menu.
 
-The play triangle indicates playback; parallel pause bars indicate paused or
-stopped transport. To repeat a section, tap and release Copy at its start (A),
-then again at a later point (B). While waiting for B, `A..` and Copy flash.
-Once B is set, `A..B` and Copy stay lit, and playback returns to A. B must be
-at least one MIDI tick after A; events at B are excluded from the loop.
-Pause/resume preserves the section; Stop rewinds and the next Play resumes at A.
-Section looping takes precedence over whole-song and playlist modes, and runs
-in the DSP even while the tool is minimised. Hold Copy to clear it, or load a
-song to discard it. While looping, the line shows A and B times, with the
-current song time below. A solid bar grows from A towards B and resets on
-each repeat; the timeline outside the section is dotted. Very short sections are limited
-to the audio-block cadence.
+#### Display screen
+Bar graphs depicting activity on each 16 parts. Pressing the _Capture_ button shortcuts straight to this screen. Press _Capture_ to toggle between two display types:
+* Type 1: single row of compact bar graphs, a solid square indicates a populated part.
+* Type 2: two rows of shorter bar graphs, numbered by part.
 
-## Notes and properties
+#### Notes screen
+View the notes being played on a part by selecting the corresponding step button, playback through the pad is also supported. Playback of notes is depicted on both the screen and pads.
 
-Notes is the fifth screen. Its top line shows Notes and the selected octave;
-the line below shows the selected part and instrument. The 32 pads are a
-chromatic fourths grid:
-bottom-left starts at C3 and each higher row starts five semitones higher.
-C pads show the selected part's family colour. Held pads and sounding notes
-light solid white.
-Use the step buttons to select a part; press and hold a pad to play its note
-through the selected output and release it to stop. Knob 8 changes the octave;
-`+`/`-` select the previous/next song. The screen shows a large note name with
-its octave, or a common triad/seventh chord with the sounding notes and octaves
-below it, and the same song progress bar as Home, including its A–B section-loop display.
-The scrolling note stream has been removed. An em dash marks silence.
+This screen will show:
+* The currently selected part and instrument name.
+* The note being played. When a chord is played, the notes composing of that chord is shown below it.
+* The selected octave is display on the top right. Change the octave with knob 8.
 
-Part testing remains in the source for further development but is not accessible
-in this release.
-Part 10 shows Drums instead of pitched note/chord labels.
-Snapshots include transposition and sustain, and refresh at the existing UI
-polling rate; very short notes can fall between display updates.
+The pad will show:
+* C in the GM family colour.
+* Played notes are shown as solid white.
+* Playback notes by pressing on the pad.
+If pads are not lighting up, pay attention to the octave range being played on the screen and adjust with knob 8.
 
-Properties is sixth, before Settings. All metadata records flow in one
-continuous list; knob 8 scrolls line by line through wrapped records, and the
-right-side indicator tracks the current position.
-Information includes MIDI type, detected GM/GM2/GS/XG reset, original BPM,
-note/event/track counts, PPQ/SMPTE timing, duration, key/time signatures,
-track names, instrument/text/lyric/copyright/marker/cue records, and original
-part programs. No reset means the standard is reported as unknown; absent
-signatures are not guessed. Metadata is read on the loader worker, limited
-to 256 records with an explicit omission notice, and never follows user edits.
+#### Properties screen
+Boring technical information about the currently selected file, such Type 0 or 1 MIDI file type and various statistics. Scroll through the entries with knob 8.
 
-Knob 7 adjusts the existing 25–200% transport ratio in either display mode.
-Percentage mode steps by 5%; BPM mode uses finer 1%-ratio steps and shows the
-resulting current BPM, following tempo-map changes. SMPTE files do not have
-a musical BPM and retain percentage control. Touch shows the value and reset
-prompt; after half a second, a three-square indicator counts toward the
-three-second mode switch. Turning the knob during touch prevents a mode
-switch. A quick touch offers a reset window: tap again before its toast
-expires to return to 100%. Knobs 2–6 work the same way (`Volume: 100` /
-`Reset: tap again`), returning that part parameter to the file value; turning
-shows the two-line toast. On the Part instrument screen, knob 8 jumps to the
-next or previous GM instrument family (not for part 10). Settings chooses the default for new instances.
+#### Settings screen
+Configure your preferences and defaults here. To enter the settings, press the scroll wheel when the ▼ symbol appears, scroll through the entries with knob 8. Change values of highlighted item with the scroll wheel. To return to the menu, press the _Back_ button.
 
-## Routing
+| Setting<br>(Select with knob 8) | Description                                                           | Options<br>(Change with scroll wheel)                                                                                                 |
+| ------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Default output                  | Sets the default output when starting G.MIDI Player.                | USB<br>Move                                                                                                                           |
+| Toast period                    | Sets how long the overlay box messages (toasts) are shown for.        | 1 - 5 seconds, 0.1 increments.                                                                                                        |
+| Picker type                     | Sets the type of file picker you prefer.                              | Standard: file name on each line, file in focus is highlighted.<br>Detailed: file in focus shown shown across two lines within a box. |
+| Parameter display               | Set which parameter screen type you prefer.                           | Bar<br>Dials                                                                                                                          |
+| Song gap                        | Sets the gap between each song when in certain playback modes         | 0.0 seconds (instant) - 2 seconds, 0.1 increments.                                                                                    |
+| Speed default                   | Sets the default speed adjustment mode when starting G.MIDI Player. | Percentage<br>BPM                                                                                                                     |
+| Default playback                | Sets the default playback mode when starting G.MIDI Player          | Play once<br>Play next<br>Shuffle<br>Repeat all<br>Repeat one                                                                         |
 
-New tool instances use the saved default output (initially USB-A); changing
-files preserves the chosen output. Editing Default output only changes the
-saved startup preference, not the current routing. The Toggle Session (Menu)
-button switches the current session between Move and USB-A without changing
-that preference.
-The host's `i<channel>` MIDI overlay is hidden while this tool is active and
-its previous setting is restored on minimisation or exit. This uses Schwung's
-`midi_indicator_get/set` bindings; on older hosts without them, disable the MIDI
-channel indicator in Schwung settings instead.
+## Issues and contributions
+Feedback, feature request, bug reports are welcome. Please open an issue.
 
-The Settings screen configures default output (USB-A or Move), overlay message
-duration (1–5 seconds, initially 5 seconds, in 0.1-second steps), standard or
-detailed file picker, Parameter display (Bars/Dial), Song gap (0–2 seconds in
-0.1-second steps), Speed adjustment default (Percentage/BPM), and Default
-playback mode. Settings initially has no focus, so the jog can navigate back.
-Click the jog to focus Settings; knob 8 selects a setting and the jog changes
-its value. The centered name/value box updates in place without configuration
-toasts; neighboring options appear above and below. Back exits to Properties
-whether Settings is focused or not. Battery/charging status is not
-available from Schwung's tool APIs, so no battery toggle or inferred reading
-is shown.
+Pull requests are not enabled for this repository. Note that development is performed elsewhere, code is pushed here along with new releases.
 
-In the detailed picker, the selected filename is word-wrapped and centred in a
-two-line box. Home also wraps and centres song titles across up to three lines.
-Folders have icons. Back within a subfolder focuses `../` rather than closing
-the picker; click it to ascend. At the MIDI root, Back still closes the picker.
-Knob 8 jumps between initial letters of listed entries at one step per two
-detents. Knob 8 uses the same reduced sensitivity for octave and list selection.
-Preferences are saved immediately to
-`/data/UserData/schwung/modules/tools/g-midi-player/settings.json` and
-restored after exiting or rebooting. Normal build/install updates leave this
-file intact. Saves use a temporary file and atomic rename; read or save errors
-are shown on-screen rather than silently discarding preferences.
-Version-1 and version-2 preferences migrate when next edited. The default gap is zero;
-nonzero gaps apply to automatic playlist changes and previous/next controls,
-not direct picker loads or Play from rest. Gaps use a wall-clock deadline,
-handled by the next active UI tick, including on return from minimisation.
-
-With output set to **USB-A**, your MIDI file can be routed to real hardware. Cheap USB MIDI cables provide more than acceptable performance for file playback. Connecting to hardware featuring USB directly depends on whether it is class compliant. Older Roland models vary, the MT-90U works; one SD-20 worked powered on the bus with, with MIDI input set to either MIDI or USB where as another SD-20 only powered on. Your mileage may vary.
-
-
-With output set to **Move**, events are injected into Move by MIDI channel: Move's own tracks listen on their configured channels (1–4 by default) and Schwung slots listen on their Receive channel, so set those to the song's channels.
-
-## Install
-
-Clone the repo, navigate to the folder and build with:
-
-```sh
-docker build -t g-midi-player-builder -f scripts/Dockerfile .
-./scripts/build.sh
-```
-
-The archive is `dist/g-midi-player-module-0.2.9.tar.gz`. Its version is
-read from `release.json` and must match `src/module.json`; release tags must
-match both. The archive contains the `g-midi-player/` module directory.
-
-Put your MIDI files in `/data/UserData/schwung/modules/tools/g-midi-player/MIDI`
-(subfolders are fine), then start **G.MIDI Player** from the Tools menu.
-Selecting a file loads it and starts playback automatically. If the background
-loader cannot start, the screen reports `Error: Loader unavailable`.
-
-## Development
-
-```sh
-./scripts/test.sh             # parser + player tests (ASan/UBSan) and UI logic tests (node)
-```
-
-- `src/dsp/smf.c` – Standard MIDI File parser (type 0/1, merged and time-sorted).
-- `src/dsp/g_midi_player.c` – the player (Schwung plugin API v2): file loading on a
-  background thread, tempo-accurate playback, per-channel mixer and paced MIDI output.
-- `src/ui.js`, `src/ui_logic.mjs` – Move controls, display and LEDs.
-- `src/dsp/include/plugin_api_v1.h` is copied from Schwung.
-
-The UI sends MIDI paths using `file_path`; `load` is reserved by Schwung's
-overtake host for loading DSP plugins. The DSP requires pthread support
-(`-pthread`, included in the build and test scripts).
-
-SysEx and meta events other than tempo and the track name are not sent.
-Metadata inspection runs only on the loader worker. The Notes reader performs
-a fixed 128-note scan for one part; property reads copy one bounded record.
-Neither reader walks the song's event list or changes the MIDI output queue.
-Regression tests compare complete MIDI packets and their delivery blocks
-with these readers enabled and disabled.
+## LLM disclaimer
+G.MIDI Player was planned with code generated using LLM tools. It is shared here in the hope that it solves the same problem you may have with finding a simple but full featured MIDI file player on modern hardware, for personal and casual use. Although the code reviewed and updated with human oversight and changes, LLM's often make mistakes. Please review thoroughly to validate functionality, security, and license compatibility before production or live performance use.
