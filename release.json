@@ -3,5 +3,5 @@
     "download_url": "https://github.com/gennaropalma/G.MIDI-player/releases/download/v0.2.9/g-midi-player-module-0.2.9.tar.gz",
     "name": "G.MIDI Player",
     "description": "Plays Standard MIDI Files (type 0 and 1) with per-channel mute, solo, instrument and mix control",
-    "repo_url": "https://github.com/gennaropalma"
+    "repo_url": "https://github.com/gennaropalma/G.MIDI-player"
 }
